@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <menuitem id="gexam_seance_Cat" name="Session" parent="gexam.menu_root" sequence="10"/>
+    <!-- Menu Séances -->
+    <menuitem id="menu_gexam_seance"
+              name="Séances"
+              parent="gexam_seance_Cat"
+              action="action_seance"
+              sequence="9"/>
+
+    <!-- Vue formulaire Séance -->
+    <record id="view_form_seance" model="ir.ui.view">
+        <field name="name">gexam.seance.form</field>
+        <field name="model">gexam.seance</field>
+        <field name="arch" type="xml">
+            <form string="Séance d'examen">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                         <field name="code"/>
+                         <field name="date"/>
+                         <field name="jour"/>
+                        <field name="heure_debut"/>
+                        <field name="heure_fin"/>
+                        <field name="duree"/>
+                    </group>
+                    <group>
+                        <field name="matiere_id"/>
+                        <field name="salle_id"/>
+                        <field name="groupe_exam_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vue liste Séance -->
+    <record id="view_tree_seance" model="ir.ui.view">
+        <field name="name">gexam.seance.tree</field>
+        <field name="model">gexam.seance</field>
+        <field name="arch" type="xml">
+            <tree string="Séances">
+                <field name="name"/>
+                  <field name="code"/>
+                 <field name="date"/>
+                  <field name="jour"/>
+                <field name="heure_debut"/>
+                <field name="heure_fin"/>
+                <field name="duree"/>
+                <field name="matiere_id"/>
+                <field name="salle_id"/>
+                <field name="groupe_exam_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action fenêtre liste Séance -->
+    <record id="action_seance" model="ir.actions.act_window">
+        <field name="name">Séances</field>
+        <field name="res_model">gexam.seance</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p>Gérez ici les séances d'examen.</p>
+        </field>
+    </record>
+</odoo>
+
+
+
+
+
+
+
+
+
+
+

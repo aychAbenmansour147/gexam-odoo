@@ -1,0 +1,61 @@
+<odoo>
+    <!-- Vue formulaire Salle -->
+    <record id="view_form_salle" model="ir.ui.view">
+        <field name="name">gexam.salle.form</field>
+        <field name="model">gexam.salle</field>
+        <field name="arch" type="xml">
+            <form string="Salle">
+                <sheet>
+                    <group>
+                        <field name="code"/>
+                        <field name="name"/>
+                        <field name="capacite"/>
+                    </group>
+                    <notebook>
+                        <page string="Séances">
+                            <field name="seance_ids">
+                                <tree editable="bottom">
+                                    <field name="heure_debut"/>
+                                    <field name="heure_fin"/>
+                                    <field name="duree"/>
+                                    <field name="matiere_id"/>
+                                    <field name="groupe_exam_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vue liste Salle -->
+    <record id="view_tree_salle" model="ir.ui.view">
+        <field name="name">gexam.salle.tree</field>
+        <field name="model">gexam.salle</field>
+        <field name="arch" type="xml">
+            <tree string="Salles">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="capacite"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action fenêtre liste Salle -->
+    <record id="action_salle_list" model="ir.actions.act_window">
+        <field name="name">Salles</field>
+        <field name="res_model">gexam.salle</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p>Gérez ici les salles d'examen.</p>
+        </field>
+    </record>
+
+    <!-- Menu Salle -->
+    <menuitem id="menu_gexam_salle"
+              name="Salle"
+              parent="gexam_seance_Cat"
+              action="action_salle_list"
+              sequence="8"/>
+</odoo>

@@ -1,0 +1,67 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+
+access_gexam_calendrier_sp_enseignant,Accès calendrier pour enseignants,model_gexam_calendrier_sp,group_enseignant,1,0,0,0
+
+
+
+access_gexam_matiere_responsable_pedagogique,Accès matiere pour responsable_pedagogique,model_gexam_matiere,group_responsable_pedagogique,1,1,1,1
+access_gexam_salle_responsable_pedagogique,Accès salle pour responsable_pedagogique,model_gexam_salle,group_responsable_pedagogique,1,1,1,1
+access_gexam_seance_responsable_pedagogique,Accès seance pour responsable_pedagogique,model_gexam_seance,group_responsable_pedagogique,1,1,1,1
+access_gexam_groupe_responsable_pedagogique,Accès groupe pour responsable_pedagogique,model_gexam_groupe,group_responsable_pedagogique,1,1,1,1
+access_gexam_departement_responsable_pedagogique,Accès departement pour responsable_pedagogique,model_gexam_departement,group_responsable_pedagogique,1,1,1,1
+access_gexam_groupe_exam_responsable_pedagogique,Accès groupe_exam pour responsable_pedagogique,model_gexam_groupe_exam,group_responsable_pedagogique,1,1,1,1
+access_gexam_student_responsable_pedagogique,Accès student pour responsable_pedagogique,model_gexam_student,group_responsable_pedagogique,1,1,1,1
+access_gexam_specialite_responsable_pedagogique,Accès specialite pour responsable_pedagogique,model_gexam_specialite,group_responsable_pedagogique,1,1,1,1
+access_gexam_calendrier_salle_responsable_pedagogique,Accès calendrier_salle pour responsable_pedagogique,model_gexam_calendrier_salle,group_responsable_pedagogique,1,1,1,1
+
+access_res_lang_all,Langues - Tous,base.model_res_lang,,1,0,0,0
+
+access_res_lang_user,Langues - Utilisateur,base.model_res_lang,base.group_user,1,1,1,1
+access_res_lang_portal,Langues - Portail,base.model_res_lang,base.group_portal,1,0,0,0
+access_res_lang_public,Langues - Public,base.model_res_lang,base.group_public,1,0,0,0
+
+
+access_gexam_calendrier_salle_student,Accès calendrier_salle pour student,model_gexam_calendrier_salle,group_student,1,0,0,0
+access_gexam_student_student,Accès student pour student,model_gexam_student,group_student,1,0,0,0
+access_gexam_seance_student,Accès seance pour student,model_gexam_seance,group_student,1,0,0,0
+access_gexam_matiere_student,Accès matière pour student,model_gexam_matiere,gexam.group_student,1,0,0,0
+access_gexam_specialite_student,Accès spécialité pour student,model_gexam_specialite,gexam.group_student,1,0,0,0
+access_gexam_salle_student,Accès salle pour student,model_gexam_salle,gexam.group_student,1,0,0,0
+
+
+
+
+
+
+
+
+
+access_gexam_suivi_etu_enseignant,Accès suivi_etu pour enseignant,model_gexam_suivi_etu,group_enseignant,1,1,1,1
+access_gexam_calendrier_surv_enseignant,Accès calendrier_surv pour enseignant,model_gexam_calendrier_surv,group_enseignant,1,0,0,0
+access_gexam_seance_surv_enseignant,Accès seance_surv pour enseignant,model_gexam_seance_surv,group_enseignant,1,1,1,1
+access_gexam_groupe_exam_enseignant,Accès groupe_exam pour enseignant,model_gexam_groupe_exam,group_enseignant,1,1,0,0
+access_gexam_enseignant_enseignant,Accès enseignant pour enseignant,model_gexam_enseignant,group_enseignant,1,0,0,0
+access_gexam_suivi_etu_ligne_presence,Accès ligne présence,model_gexam_suivi_etu_ligne_presence,group_enseignant,1,1,0,1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

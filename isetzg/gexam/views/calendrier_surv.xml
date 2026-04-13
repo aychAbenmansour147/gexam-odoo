@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+   <record id="view_form_calendrier_surv" model="ir.ui.view">
+    <field name="name">gexam.calendrier_surv.form</field>
+    <field name="model">gexam.calendrier_surv</field>
+    <field name="arch" type="xml">
+        <form string="Calendrier de Surveillance">
+
+            <sheet>
+                <group>
+                    <field name="code"/>
+                        <field name="name"/>
+                    <field name="annee_universitaire"/>
+                    <field name="semestre"/>
+                    <field name="session"/>
+                    <field name="groupe_exam_id"/>
+                </group>
+                <notebook>
+                    <page string="Séances de surveillance">
+                        <field name="seance_surv_ids">
+                            <tree editable="bottom">
+                                <field name="date"/>
+                                <field name="jour"/>
+                                <field name="heure_debut"/>
+                                <field name="heure_fin"/>
+                                <field name="matiere_id"/>
+                                <field name="salle_id"/>
+                                <field name="enseignant_ids" widget="many2many_tags"/>
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+            </sheet>
+        </form>
+    </field>
+</record>
+    <record id="view_tree_calendrier_surv" model="ir.ui.view">
+    <field name="name">gexam.calendrier_surv.tree</field>
+    <field name="model">gexam.calendrier_surv</field>
+    <field name="arch" type="xml">
+        <tree string="Calendriers de Surveillance">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="annee_universitaire"/>
+                    <field name="semestre"/>
+                    <field name="session"/>
+                    <field name="groupe_exam_id"/>
+        </tree>
+    </field>
+</record>
+
+
+<record id="action_calendrier_surv" model="ir.actions.act_window">
+    <field name="name">Calendrier de Surveillance</field>
+    <field name="res_model">gexam.calendrier_surv</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<menuitem id="menu_gexam_calendrier_surv"
+          name="Calendrier Surveillance"
+          parent="gexam_groupe_exam_Cat"
+          action="action_calendrier_surv"
+          sequence="9"/>
+
+
+</odoo>

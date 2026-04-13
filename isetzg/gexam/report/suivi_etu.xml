@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+    <data>
+
+        <!-- Action du rapport PDF -->
+        <record id="action_report_suivi_etu" model="ir.actions.report">
+            <field name="name">Rapport Suivi Étudiant</field>
+            <field name="model">gexam.suivi_etu</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">gexam.report_suivi_etu_template</field>
+            <field name="binding_model_id" ref="gexam.model_gexam_suivi_etu"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <!-- Template QWeb du rapport -->
+        <template id="report_suivi_etu_template">
+            <t t-call-assets="web.assets_common"/>
+            <t t-call="web.basic_layout">
+                <t t-foreach="docs" t-as="suivi">
+                    <style>
+                        .page {
+                            page-break-after: always;
+                            padding: 30px;
+                            font-family: 'Times New Roman', Times, serif;
+                            font-size: 13px;
+                        }
+                        h1 {
+                            text-align: center;
+                            margin-bottom: 20px;
+                        }
+                        .info p {
+                            margin: 5px 0;
+                        }
+                        table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-top: 20px;
+                        }
+                        th, td {
+                            border: 1px solid #000;
+                            padding: 6px;
+                            text-align: center;
+                        }
+                        th {
+                            background-color: #f0f0f0;
+                        }
+                    </style>
+
+                    <div class="page">
+                        <h1>Rapport de Suivi Étudiant</h1>
+
+                        <div class="info">
+                            <p><strong>Code :</strong> <span t-field="suivi.code"/></p>
+                            <p><strong>Nom :</strong> <span t-field="suivi.name"/></p>
+                            <p><strong>Spécialité :</strong> <span t-field="suivi.specialite_id.name"/></p>
+                            <p><strong>Année :</strong> <span t-field="suivi.annee_universitaire"/></p>
+                            <p><strong>Semestre :</strong> <span t-field="suivi.semestre"/></p>
+                            <p><strong>Session :</strong> <span t-field="suivi.session"/></p>
+                            <p><strong>Groupe d'examen :</strong> <span t-field="suivi.groupe_exam_id.name"/></p>
+                            <p><strong>Séance :</strong> <span t-field="suivi.seance_id.name"/></p>
+                        </div>
+
+                        <h3>Liste des étudiants</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Étudiant</th>
+                                    <th>NCIN</th>
+                                    <th>Présent</th>
+                                    <th>Absent</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="suivi.ligne_presence_ids" t-as="ligne">
+                                    <tr>
+                                        <td><span t-field="ligne.student_id.name"/></td>
+                                        <td><span t-field="ligne.ncin"/></td>
+                                        <td><span t-field="ligne.present"/></td>
+                                        <td><span t-field="ligne.absent"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </template>
+
+    </data>
+</odoo>
+
+

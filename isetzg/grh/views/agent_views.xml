@@ -1,0 +1,249 @@
+ <odoo>
+    <data>
+
+          <!-- explicite kanban view definition -->
+
+             <record id="agent_kanban_view" model="ir.ui.view">
+                    <field name="name">agent kanban</field>
+                    <field name="model">grh.agent</field>
+                    <field name="arch" type="xml">
+                        <kanban>
+                            <field name="id"/>
+                            <field name="name" widget='Char-right'/>
+                            <field name="matricule" widget='Char-right'/>
+                            <field name="ncin"/>
+                            <field name="grade"/>
+                            <field name="postactuel"/>
+                            <field name="statut"/>
+                            <field name="id"/>
+                            <field name="agent_img" />
+                            <templates>
+                                <t t-name="kanban-box">
+                                    <div t-attf-class="oe_kanban_global_click">
+                                        <div class="o_kanban_image">
+                                            <img class="o_kanban_image_inner_pic"
+                                                 t-att-src="kanban_image('grh.agent', 'agent_img', record.id.raw_value)"/>
+                                        </div>
+                                        <div class="oe_kanban_details">
+                                            <ul>
+                                                <li>name: <field name="name" widget='Char-right'/> </li>
+                                                <li>matricule: <field name="matricule" widget='Char-right'/></li>
+                                                <li>ncin: <field name="ncin" widget='Char-right'/></li>
+                                                <li>Grade: <field name="grade" widget='Char-right'/></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </t>
+                            </templates>
+                        </kanban>
+                    </field>
+             </record>
+            #############################################################################################
+
+          <!-- Définition de la vue graphique -->
+
+            <record id="view_agent_graph" model="ir.ui.view">
+                <field name="name">agent.graph</field>
+                <field name="model">grh.agent</field>
+                <field name="arch" type="xml">
+                    <graph string="Graphique des champs nom et prenom" type="bar">
+                        <field name="name"/>
+                        <field name="postactuel"/>
+                    </graph>
+                </field>
+            </record>
+
+            <!-- Action pour ouvrir la vue graphique -->
+            <record id="action_view_agent_graph" model="ir.actions.act_window">
+                <field name="name">Graphique agent</field>
+                <field name="res_model">grh.agent</field>
+                <field name="view_mode">graph</field>
+            </record>
+
+            <!-- Menu pour accéder à l'action de la vue graphique -->
+           <!--<menuitem id="menu_view_agent_graph" name="Graphique Mon Agent" action="action_view_agent_graph"/>-->
+
+       #############################################################################################
+
+        <!-- explicit list view definition -->
+
+        <record model="ir.ui.view" id="agent_list_view">
+          <field name="name">agent list</field>
+          <field name="model">grh.agent</field>
+          <field name="arch" type="xml">
+                <tree>
+                      <field name="matricule"/>
+                      <field name="ncin"/>
+                     <!-- <field name="date_cin"/>
+                      <field name="lieu_cin"/>-->
+                      <field name="name"/>
+                      <field name="grade"/>
+                      <field name="postactuel"/>
+                      <field name="statut"/>
+                      <field name="start_date"/>
+                      <field name="sexe"/>
+                      <field name="date_naissance"/>
+                      <!--
+                      <field name="l_naissance"/>
+                      <field name="nationalite"/>
+                      <field name="codeniveauEtude"/>
+                      <field name="codesociete"/>
+                      <field name="type_recrutement"/>
+                      <field name="cadre_contrat"/>
+                      <field name="date_Inscrit"/>
+                      <field name="address"/>  -->
+                      <field name="email"/>
+                      <field name="phone1"/>
+               </tree>
+          </field>
+        </record>
+      <!--- #################################################################################################### -->
+        <!-- explicit form view definition -->
+
+        <record model="ir.ui.view" id="agent_form_view">
+           <field name="name">agent form</field>
+           <field name="model">grh.agent</field>
+           <field name="arch" type="xml">
+             <form>
+                       <field name="agent_img" widget="image" class="oe_avatar"/>
+                       <group>
+                           <group>
+                                  <field name="matricule" style="color: blue;"/>
+                                  <field name="ncin" style="color: red;"/>
+                                  <field name="name"/>
+                                  <field name="date_cin"/>
+                                  <field name="lieu_cin"/>
+                                  <field name="date_naissance"/>
+                           </group>
+                           <group>
+                                  <field name="l_naissance"/>
+                                  <field name="nationalite"/>
+                                  <field name="sexe"/>
+                                  <field name="codeniveauetude"/>
+                                  <field name="last_grade_id" readonly="1" style="color: blue;"/>
+                                  <field name="last_grade_congee" readonly="1"/>
+                                  <field name="total_conges" style="color: red;"/>
+                                  <field name="reste_conges" style="color: green;"/>
+                                  <field name="total_absences" style="color: red;"/>
+                           </group>
+
+
+                       </group>
+
+                   <notebook >
+                      <page string = "Coordonnées">
+                           <group>
+                               <group>
+                                  <field name="codepostale" string="Code Postale"/>
+                                  <field name="email" string="email"/>
+                                  <field name="address" string="address"/>
+                               </group>
+                               <group>
+                                  <field name="phone1" string="phone1"/>
+                                  <field name="phone2" string="phone2"/>
+                               </group>
+                           </group>
+                       </page>
+                      <page string = "Données Professionnels">
+                          <group>
+                              <group>
+                                  <field name="codesociete" string = "Societe"/>
+                                  <field name="start_date" string = "Date début"/>
+                                  <field name="postactuel" string = "PostActuel"/>
+                                  <field name="statut" string = "Statut"/>
+                                  <field name="grade" string = "Grade"/>
+                              </group>
+                              <group>
+                                  <field name="type_recrutement" string = "type_recrutement"/>
+                                  <field name="cadre_contrat" string="cadre_contrat"/>
+                                  <field name="specialite" string="Specialite"/>
+                                  <field name="date_inscrit" string="date_Inscrit"/>
+                              </group>
+                          </group>
+                      </page>
+                      <page string = "Suivi Département" >
+                          <tree string = "Suivi Département" >
+                                <field name="suividepartement_id">
+                                    <tree>
+                                        <field name="departement_id"/>
+                                        <field name="Dated"/>
+                                        <field name="Datef"/>
+                                    </tree>
+                                </field>
+                          </tree>
+                      </page>
+
+                       <page string="Suivi Grade">
+                            <tree string="Suivi Grade">
+                                <field name="suivigrade_id">
+                                    <tree>
+                                        <field name="Datepassage"/>
+                                        <field name="grade_id"/>
+                                    </tree>
+                                </field>
+                            </tree>
+                       </page>
+                       <page string = "Suivi Congés" >
+                           <tree string="Suivi Congés">
+                               <field name="suiviconge_id">
+                                   <tree>
+                                        <field name="year_university" style="width: 10%; text-align: center"/>
+                                        <field name="conge_id" style="width: 10%; text-align: center"/>
+                                        <field name="periode" style="width: 5%; text-align: center"/>
+                                        <field name="dated" style="width: 10%; text-align: center"/>
+                                        <field name="datef" style="width: 10%; text-align: center"/>
+                                        <field name="cause" style="width: 20%; text-align: center"/>
+                                        <field name="compensateur" style="width: 10%; text-align: center"/>
+                                        <field name="remarque" style="width: 20%; text-align: center"/>
+                                   </tree>
+                               </field>
+                           </tree>
+                       </page>
+                       <page string="Suivi Absence">
+                            <tree string="Suivi Absence">
+                                <field name="suiviabsence_id">
+                                    <tree>
+                                        <field name="year_university"/>
+                                        <field name="date"/>
+                                        <field name="day"/>
+                                        <field name="seance_id"/>
+                                        <field name="cause"/>
+                                        <field name="remarque"/>
+                                    </tree>
+                                </field>
+                            </tree>
+                       </page>
+                       <page string = "Suivi Plande Carriere" >
+                          <field name="suiviplancarriere_id" string = "suiviplancarriere_id"/>
+                      </page>
+                   </notebook>
+
+             </form>
+           </field>
+        </record>
+
+        <!-- actions opening views on models -->
+
+         <record model="ir.actions.act_window" id="agent_action_window">
+            <field name="name">Agents</field>
+            <field name="res_model">grh.agent</field>
+            <field name="view_mode">kanban,tree,form,graph</field>
+         </record>
+
+        <!-- Top menu item-->
+
+        <menuitem name="GRH" id="grh.menu_root"/>
+
+        <!-- menu categories-->
+
+        <menuitem name="Agent" id="grh_agent_Cat" parent="grh.menu_root"/>
+
+        <!-- actions -->
+
+        <menuitem name="Agents"
+                  id="grh_agent_list"
+                  parent="grh_agent_Cat"
+                  action="agent_action_window"
+                  sequence ="2"/>
+    </data>
+ </odoo>

@@ -1,0 +1,89 @@
+<odoo>
+  <data>
+
+      <!--###########################################################################################-->
+     <!-- Définition de la vue graphique -->
+
+        <record id="view_suividepartement_graph" model="ir.ui.view">
+            <field name="name">suividepartement.graph</field>
+            <field name="model">grh.suividepartement</field>
+            <field name="arch" type="xml">
+                <graph string="Graphique des champs Agent et Département" type="bar">
+                    <field name="agent_id"/>
+                    <field name="departement_id"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- Action pour ouvrir la vue graphique -->
+        <record id="action_view_suividepartement_graph" model="ir.actions.act_window">
+            <field name="name">Graphique suividepartement</field>
+            <field name="res_model">grh.suividepartement</field>
+            <field name="view_mode">graph</field>
+        </record>
+
+        <!-- Menu pour accéder à l'action de la vue graphique -->
+       <!-- <menuitem id="menu_view_suividepartement_graph" name="Graphique suividepartement" action="action_view_suividepartement_graph"/>-->
+ <!--###########################################################################################-->
+
+
+
+    <!-- explicit list view definition -->
+
+    <record model="ir.ui.view" id="suividepartement_list_view">
+      <field name="name">suividepartement list</field>
+      <field name="model">grh.suividepartement</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="agent_id" width="100"/>
+          <field name="departement_id" width="100"/>
+          <field name="Dated" width="150"/>
+          <field name="Datef" width="150"/>
+        </tree>
+      </field>
+    </record>
+
+    <!-- explicit form view definition -->
+
+    <record model="ir.ui.view" id="suividepartement_form_view">
+       <field name="name">suividepartement form</field>
+       <field name="model">grh.suividepartement</field>
+       <field name="arch" type="xml">
+         <form>
+             <sheet>
+                 <group>
+                      <field name="agent_id"/>
+                      <field name="departement_id"/>
+                      <field name="Dated"/>
+                      <field name="Datef"/>
+                 </group>
+             </sheet>
+         </form>
+       </field>
+     </record>
+
+    <!-- actions opening views on models -->
+
+     <record model="ir.actions.act_window" id="suividepartement_action_window">
+        <field name="name">Suivi Département</field>
+        <field name="res_model">grh.suividepartement</field>
+        <field name="view_mode">tree,form,graph</field>
+      </record>
+
+
+    <!-- Top menu item -->
+
+    <menuitem name="GRH" id="grh.menu_root"/>
+
+    <!-- menu categories -->
+
+    <!--<menuitem name="Affectation" id="grh_suiviDepartement_Cat" parent="grh.menu_root"/>-->
+
+
+    <menuitem name="Département"
+              id="grh_suividepartement_list"
+              parent="grh_suiviplandecarriere_Cat"
+              action="suividepartement_action_window"/>
+
+  </data>
+</odoo>

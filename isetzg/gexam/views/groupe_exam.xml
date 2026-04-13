@@ -1,0 +1,76 @@
+<odoo>
+    <!-- Menu principal -->
+    <menuitem id="gexam.menu_root" name="Gestion des examens" sequence="1"/>
+
+    <!-- Catégorie / Sous-menu pour Groupes d'examen -->
+    <menuitem id="gexam_groupe_exam_Cat" name="Calendrier" parent="gexam.menu_root" sequence="10"/>
+
+    <!-- Menu Groupe d'examen -->
+    <menuitem id="menu_groupe_exam"
+              name="Groupes d'examen"
+              parent="gexam_groupe_exam_Cat"
+              action="action_groupe_exam_list"
+              sequence="10"/>
+
+    <!-- Action fenêtre liste Groupe d'examen -->
+    <record id="action_groupe_exam_list" model="ir.actions.act_window">
+        <field name="name">Groupes d'examen</field>
+        <field name="res_model">gexam.groupe_exam</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p>Gérez ici les groupes d'examen.</p>
+        </field>
+    </record>
+
+    <!-- Vue formulaire Groupe d'examen -->
+    <record id="view_form_groupe_exam" model="ir.ui.view">
+        <field name="name">groupe.exam.form</field>
+        <field name="model">gexam.groupe_exam</field>
+        <field name="arch" type="xml">
+            <form string="Groupe d'examen">
+                <sheet>
+                    <group>
+                        <field name="code"/>
+                        <field name="name"/>
+                        <field name="effectif"/>
+                        <field name="groupe_ids" widget="many2many_tags" />
+                        <field name="student_ids">
+                                <tree>
+                                    <field name="name"/>
+                                </tree>
+                       </field>
+
+                    </group>
+
+                    <notebook>
+                        <page string="Séances">
+                            <field name="seance_ids">
+                                <tree editable="bottom">
+                                    <field name="date"/>
+                                    <field name="jour"/>
+                                    <field name="heure_debut"/>
+                                    <field name="heure_fin"/>
+                                    <field name="matiere_id"/>
+                                    <field name="salle_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vue liste Groupe d'examen -->
+    <record id="view_tree_groupe_exam" model="ir.ui.view">
+        <field name="name">groupe.exam.tree</field>
+        <field name="model">gexam.groupe_exam</field>
+        <field name="arch" type="xml">
+            <tree string="Groupes d'examen">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="effectif"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

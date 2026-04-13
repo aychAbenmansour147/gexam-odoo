@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+
+
+
+    <!-- Vue Formulaire-->
+    <record id="view_form_student" model="ir.ui.view">
+        <field name="name">gexam.student.form</field>
+        <field name="model">gexam.student</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="student_img" widget="image" class="oe_avatar"/>
+                <group>
+                    <group>
+                        <field name="name"/>
+                        <field name="student_id"/>
+                        <field name="ncin"/>
+                        <field name="groupe_id" widget="many2one"/>
+                        <field name="sexe"/>
+                        <field name="date_naissance"/>
+                    </group>
+                    <group>
+                        <field name="email"/>
+                        <field name="phone"/>
+                        <field name="user_id" readonly="1" invisible="1"/>
+                    </group>
+
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vue Liste -->
+    <record id="view_student_tree" model="ir.ui.view">
+        <field name="name">gexam.student.tree</field>
+        <field name="model">gexam.student</field>
+        <field name="arch" type="xml">
+            <tree string="Étudiants">
+                <field name="name"/>
+                <field name="student_id"/>
+                <field name="ncin"/>
+                <field name="sexe"/>
+                <field name="date_naissance"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <!--<field name="calendrier_salle_id"/>-->
+                <field name="user_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vue Kanban -->
+    <record id="view_student_kanban" model="ir.ui.view">
+    <field name="name">gexam.student.kanban</field>
+    <field name="model">gexam.student</field>
+    <field name="priority">1</field>
+    <field name="arch" type="xml">
+        <kanban string="Étudiants">
+            <field name="id"/>
+            <field name="name"/>
+            <field name="student_id"/>
+            <field name="ncin"/>
+            <field name="email"/>
+            <field name="phone"/>
+            <field name="student_img" />
+            <templates>
+                <t t-name="kanban-box">
+                    <div t-attf-class="oe_kanban_global_click">
+                        <div class="oe_kanban_details">
+                            <div style="display: flex; flex-direction: column; padding-top: 10px;">
+                                <ul>
+                                    <li><strong><field name="name" widget='Char-right'/></strong></li>
+                                    <li>Matricule: <field name="student_id" widget='Char-right'/></li>
+                                    <li>NCIN: <field name="ncin" widget='Char-right'/></li>
+                                    <li>Email: <field name="email" widget='Char-right'/></li>
+                                    <li>Groupe: <field name="groupe_id" widget='Char-right'/></li>
+                                </ul>
+                            </div>
+                            <!-- Image positionnée dans le coin supérieur droit -->
+                            <div class="o_kanban_image" style="position: absolute; top: 10px; right: 10px; z-index: 10;">
+                                <img class="o_kanban_image_inner_pic"
+                                     t-att-src="kanban_image('gexam.student', 'student_img', record.id.raw_value)"
+                                     style="max-width: 60px; max-height: 60px; object-fit: cover; border-radius: 50%;" />
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </templates>
+        </kanban>
+    </field>
+</record>
+
+    <!-- Vue Graphique -->
+    <record id="view_student_graph" model="ir.ui.view">
+        <field name="name">gexam.student.graph</field>
+        <field name="model">gexam.student</field>
+        <field name="arch" type="xml">
+            <graph string="Répartition des Étudiants par Sexe" type="pie">
+                <field name="sexe" type="dim"/>
+                <field name="id" type="measure" sum="True"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Menu principal -->
+    <menuitem id="menu_gexam_root" name="Gestion des Examens" sequence="10"/>
+
+    <!-- Action pour afficher les étudiants -->
+    <record id="action_student_list" model="ir.actions.act_window">
+        <field name="name">Étudiants</field>
+        <field name="res_model">gexam.student</field>
+        <field name="view_mode">kanban,tree,form,graph</field>
+        <field name="help" type="html">
+            <p>Gérez les étudiants inscrits aux examens.</p>
+        </field>
+    </record>
+
+
+
+
+
+
+    <!-- Menu Etudiant -->
+        <!-- Sous-menu "Étudiants" -->
+        <menuitem id="menu_gexam_student"
+                  name="Étudiants"
+                  parent="gexam.menu_root"
+                  action="action_student_list"
+                  sequence="1"/>
+
+
+</odoo>

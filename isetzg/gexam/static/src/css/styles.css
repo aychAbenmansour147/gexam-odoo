@@ -1,0 +1,16 @@
+.container {
+    width: 100%;
+}
+
+.content {
+    width: 80%;
+    float: left;
+}
+
+.image {
+    width: 20%;
+    float: right;
+}
+.float-right {
+    float: right;
+}

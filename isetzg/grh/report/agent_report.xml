@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="report_grh_agent" model="ir.actions.report">
+        <field name="name">Fiche de l'Employé</field>
+        <field name="model">grh.agent</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">grh.template_agent</field>
+        <field name="binding_model_id" ref="grh.model_grh_agent"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="template_agent">
+        <t t-call-assets="web.assets_common"/>
+        <t t-call="web.basic_layout">
+            <t t-foreach="docs" t-as="record">
+                <style>
+                        body {
+                            font-family: 'Times New Roman', Times, serif;
+                            font-size: 17px;
+                        }
+                        .right-align {
+                            text-align: right;
+                        }
+                        .bold {
+                            font-weight: bold;
+                        }
+                        .content {
+                            margin-bottom: 20px;
+                        }
+                        .right-container {
+                            display: flex;
+                            justify-content: flex-end;
+                            align-items: center;
+                        }
+                        .moved-left {
+                            margin-right: 50px; /* Adjust this value to move more or less */
+                        }
+                </style>
+
+                <div class="page">
+                    <h1 style="text-align: center;">Fiche de l'Employé</h1>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <div style="margin-bottom: 20px;">
+                        <img t-if="record.agent_img" t-att-src="'data:image/png;base64,' + record.agent_img.decode('utf-8')" style="max-width: 150px; float: right; margin-left: 20px; margin-bottom: 20px;"/>
+                        <h2>Informations Personnelles</h2>
+                        <br/>
+                        <br/>
+                        <p><strong>Nom:</strong> <span t-field="record.name" style="direction: rtl;"/></p>
+                        <p><strong>NCIN:</strong> <t t-esc="record.ncin"/></p>
+                        <p><strong>Matricule:</strong> <t t-esc="record.matricule"/></p>
+                        <p><strong>Email:</strong> <t t-esc="record.email"/></p>
+                        <p><strong>Téléphone:</strong> <t t-esc="record.phone1"/></p>
+                    </div>
+                    <div>
+                        <h2>Information Professionnelle</h2>
+                        <br/>
+                        <br/>
+                        <p><strong>Date recrutement:</strong> <t t-esc="record.start_date"/></p>
+                        <p><strong>Grade:</strong> <t t-esc="record.grade"/></p>
+                        <p><strong>Statut:</strong> <t t-esc="record.statut"/></p>
+                        <p><strong>Poste Actuel:</strong> <t t-esc="record.postactuel"/></p>
+                        <p><strong>Spécialité:</strong> <span t-field="record.specialite" style="direction: rtl;"/></p>
+                        <p><strong>Type de recrutement:</strong> <t t-esc="record.type_recrutement"/></p>
+                    </div>
+                </div>
+                <div style="page-break-before: always;"></div>
+            </t>
+        </t>
+    </template>
+</odoo>

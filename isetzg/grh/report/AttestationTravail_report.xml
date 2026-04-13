@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="report_grh_attestation_travail" model="ir.actions.report">
+        <field name="name">Attestation Travail</field>
+        <field name="model">grh.agent</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">grh.template_attestation_travail</field>
+        <field name="binding_model_id" ref="model_grh_agent"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="template_attestation_travail">
+        <t t-call-assets="web.assets_common"/>
+        <t t-call="web.basic_layout">
+            <t t-foreach="docs" t-as="record">
+                <div class="page">
+                    <style>
+                        body {
+                            font-family: 'Times New Roman', Times, serif;
+                            font-size: 17px;
+                        }
+                        .right-align {
+                            text-align: right;
+                        }
+                        .bold {
+                            font-weight: bold;
+                        }
+                        .content {
+                            margin-bottom: 20px;
+                        }
+                        .right-container {
+                            display: flex;
+                            justify-content: flex-end;
+                            align-items: center;
+                        }
+                        .moved-left {
+                            margin-right: 50px; /* Adjust this value to move more or less */
+                        }
+                    </style>
+                    <h1 style="text-align: center;">Attestation de Travail</h1>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <div class="content">
+                        <p>
+                            Je soussigné, Mr Abdelmajid Laaraiedh, directeur de ISET Zaghouan, par la présente atteste que Mr/Mme :
+                            <span t-field="record.name" class="bold" style="direction: rtl;"/>
+                        </p>
+                        <br/>
+                        <p>
+                            Carte d'identité nationale N°:
+                            <span t-field="record.ncin" class="bold"/>
+                        </p>
+                        <p>
+                            Titulaire de la matricule N°:
+                            <span t-field="record.matricule" class="bold"/>
+                        </p>
+                        <p>
+                            Son grade est:
+                            <span t-field="record.grade" class="bold"/>
+                        </p>
+                        <br/>
+                        <p>
+                            Inscrit au sein de l'Institut Supérieur des Etudes Technologiques de Zaghouan depuis le
+                            <span t-field="record.start_date" class="bold"/>
+                        </p>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <p>Cette attestation est délivrée à l’intéressé(e) pour servir et valoir ce que de droit.</p>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <div class="right-align bold">
+                            <p>
+                                Fait à Zaghouan le
+                                <span t-esc="time.strftime('%d/%m/%Y')"/>
+                            </p>
+                            <br/>
+                            <br/>
+                            <p class="moved-left">Signature et cachet</p>
+                            <div class="right-container">
+                                <img t-attf-src="/grh/static/src/img/cachet et signature.png" style="max-width: 200px;"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="page-break-before: always;"></div>
+            </t>
+        </t>
+    </template>
+</odoo>

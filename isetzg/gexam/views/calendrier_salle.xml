@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Vue Formulaire pour Calendrier Salle -->
+    <record id="view_form_calendrier_salle" model="ir.ui.view">
+        <field name="name">gexam.calendrier_salle.form</field>
+        <field name="model">gexam.calendrier_salle</field>
+        <field name="arch" type="xml">
+            <form string="Calendrier des examens par salle">
+                <sheet>
+                    <group>
+                        <field name="code"/>
+                        <field name="name"/>
+                        <field name="annee_universitaire"/>
+                        <field name="semestre"/>
+                        <field name="session"/>
+                        <field name="specialite_id"/>
+                        <field name="groupe_exam_id"/>
+                    </group>
+
+                   <notebook>
+    <page string="Séances du groupe d'examen">
+        <field name="seance_groupe_ids" readonly="1">
+            <tree>
+                <field name="date"/>
+                <field name="jour"/>
+                <field name="heure_debut"/>
+                <field name="heure_fin"/>
+                <field name="matiere_id"/>
+                <field name="salle_id"/>
+            </tree>
+        </field>
+    </page>
+</notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vue Tree pour Calendrier Salle -->
+    <record id="view_tree_calendrier_salle" model="ir.ui.view">
+        <field name="name">gexam.calendrier_salle.tree</field>
+        <field name="model">gexam.calendrier_salle</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="annee_universitaire"/>
+                <field name="semestre"/>
+                <field name="session"/>
+                <field name="specialite_id"/>
+                <field name="groupe_exam_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action pour Calendrier Salle -->
+    <record id="action_calendrier_salle" model="ir.actions.act_window">
+        <field name="name">Calendrier par salle</field>
+        <field name="res_model">gexam.calendrier_salle</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p>Gérez ici les calendriers des examens par salle.</p>
+        </field>
+    </record>
+
+
+
+<!-- Menu visible uniquement pour les étudiants -->
+<menuitem id="menu_mon_calendrier"
+          name="Mon Calendrier"
+          parent="gexam_groupe_exam_Cat"
+          action="action_calendrier_salle"
+          groups="gexam.group_student"/>
+
+
+    <!-- Menu enfant Calendrier Salle sous ton menu parent "gexam_groupe_exam_Cat" -->
+    <menuitem id="gexam_clendrier_salle"
+              name="Calendrier par salle"
+              parent="gexam_groupe_exam_Cat"
+              action="action_calendrier_salle"
+              sequence="2"/>
+</odoo>

@@ -1,0 +1,50 @@
+<odoo>
+  <data>
+    <!-- Vue Liste des Grades -->
+    <record model="ir.ui.view" id="grade_list_view">
+      <field name="name">grade list</field>
+      <field name="model">gexam.grade</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="idgrade" width="100"/>
+          <field name="name" width="100"/>
+
+        </tree>
+      </field>
+    </record>
+
+    <!-- Vue Formulaire des Grades -->
+    <record model="ir.ui.view" id="grade_form_view">
+      <field name="name">grade form</field>
+      <field name="model">gexam.grade</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="idgrade"/>
+              <field name="name"/>
+            </group>
+            <group string="Enseignants">
+              <field name="enseignant_ids" widget="many2many_tags"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <!-- Action pour la vue Grade -->
+    <record model="ir.actions.act_window" id="action_grade_list">
+      <field name="name">Grades</field>
+      <field name="res_model">gexam.grade</field>
+      <field name="view_mode">tree,form</field>
+      <field name="target">current</field>
+    </record>
+
+    <!-- Menu Grade sous le menu "Gestion des Examens" -->
+    <menuitem id="menu_gexam_grade"
+              name="Grades"
+              parent="gexam_enseignant_Cat"
+              action="action_grade_list"
+              sequence="5"/>
+  </data>
+</odoo>

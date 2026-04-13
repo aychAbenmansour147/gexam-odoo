@@ -1,0 +1,61 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+
+    <record model="ir.ui.view" id="grade_list_view">
+      <field name="name">grade list</field>
+      <field name="model">grh.grade</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="idgrade" width="100"/>
+          <field name="name" width="100"/>
+          <field name="congee" width="100"/>
+
+        </tree>
+      </field>
+    </record>
+
+    <!-- explicit form view definition -->
+
+    <record model="ir.ui.view" id="grade_form_view">
+       <field name="name">grade form</field>
+       <field name="model">grh.grade</field>
+       <field name="arch" type="xml">
+         <form>
+             <sheet>
+                 <group>
+                   <field name="idgrade"/>
+                   <field name="name"/>
+                   <field name="congee"/>
+                 </group>
+             </sheet>
+         </form>
+       </field>
+     </record>
+
+    <!-- actions opening views on models -->
+
+     <record model="ir.actions.act_window" id="grade_action_window">
+        <field name="name">Grade</field>
+        <field name="res_model">grh.grade</field>
+        <field name="view_mode">tree,form</field>
+      </record>
+
+
+    <!-- Top menu item -->
+
+        <menuitem name="GRH" id="grh.menu_root"/>
+
+        <!-- menu categories -->
+
+        <menuitem name="Initialisation" id="grh_grade_Cat" parent="grh.menu_root"/>
+
+        <!-- actions -->
+
+        <menuitem name="Grades"
+                  id="grh_grade_list"
+                  parent="grh_grade_Cat"
+                  action="grade_action_window"
+                  sequence ="1"/>
+  </data>
+</odoo>

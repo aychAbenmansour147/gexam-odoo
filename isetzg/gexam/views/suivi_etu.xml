@@ -1,0 +1,77 @@
+<odoo>
+    <data>
+
+        <!-- Vue Liste -->
+        <record id="view_tree_suivi_etu" model="ir.ui.view">
+            <field name="name">gexam.suivi_etu.tree</field>
+            <field name="model">gexam.suivi_etu</field>
+            <field name="arch" type="xml">
+                <tree string="Suivi Étudiants">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="annee_universitaire" readonly="True"/>
+                    <field name="semestre" readonly="True"/>
+                    <field name="session" readonly="True"/>
+                    <field name="groupe_exam_id"/>
+                    <field name="seance_id" domain="[('groupe_exam_id', '=', groupe_exam_id)]" options="{'no_create': True}"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Vue Formulaire -->
+        <record id="view_form_suivi_etu" model="ir.ui.view">
+            <field name="name">gexam.suivi_etu.form</field>
+            <field name="model">gexam.suivi_etu</field>
+            <field name="arch" type="xml">
+                <form string="Suivi Étudiant">
+                    <sheet>
+                        <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="specialite_id">
+                            <tree>
+                                <field name="code"/>
+                            </tree>
+                            </field>
+                            <field name="annee_universitaire" readonly="True"/>
+                            <field name="semestre" readonly="True"/>
+                            <field name="session" readonly="True"/>
+                             <field name="groupe_exam_id"/>
+                    <field name="seance_id" domain="[('groupe_exam_id', '=', groupe_exam_id)]" options="{'no_create': True}"/>
+                        </group>
+                       </group>
+                        <notebook>
+    <page string="Étudiants">
+        <field name="ligne_presence_ids" nolabel="1">
+              <tree editable="bottom">
+                  <field name="student_id"/>
+                  <field name="ncin"/>
+                  <field name="present"/>
+                  <field name="absent"/>
+               </tree>
+        </field>
+    </page>
+</notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_suivi_etu" model="ir.actions.act_window">
+            <field name="name">Gestion absence</field>
+            <field name="res_model">gexam.suivi_etu</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Menu -->
+        <menuitem id="menu_gexam_suivi_etu"
+                  name="Gestion d'absence"
+                  parent="gexam.menu_root"
+                  action="action_suivi_etu"
+                  sequence="5"/>
+
+    </data>
+</odoo>
+

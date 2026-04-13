@@ -1,0 +1,94 @@
+<odoo>
+  <data>
+<!--###########################################################################################-->
+     <!-- Définition de la vue graphique -->
+
+        <record id="view_suiviconge_graph" model="ir.ui.view">
+            <field name="name">suiviconge.graph</field>
+            <field name="model">grh.suiviconge</field>
+            <field name="arch" type="xml">
+                <graph string="Graphique des champs name et prenom" type="bar">
+                    <field name="agent_id"/>
+                    <field name="periode"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- Action pour ouvrir la vue graphique -->
+        <record id="action_view_suiviconge_graph" model="ir.actions.act_window">
+            <field name="name">Graphique suiviconge</field>
+            <field name="res_model">grh.suiviconge</field>
+            <field name="view_mode">graph</field>
+        </record>
+
+        <!-- Menu pour accéder à l'action de la vue graphique -->
+        <!--<menuitem id="menu_view_suiviconge_graph" name="Graphique suiviconge" action="action_view_suiviconge_graph"/>-->
+ <!--###########################################################################################-->
+    <!-- explicit list view definition -->
+
+    <record model="ir.ui.view" id="suiviconge_list_view">
+      <field name="name">suiviconge list</field>
+      <field name="model">grh.suiviconge</field>
+      <field name="arch" type="xml">
+        <tree>
+            <field name="agent_id" width="100"/>
+            <field name="conge_id" width="50"/>
+            <field name="year_university"/>
+            <field name="periode" width="100"/>
+            <field name="dated" width="100"/>
+            <field name="datef" width="100"/>
+            <field name="cause" width="100"/>
+            <field name="compensateur" width="100"/>
+            <field name="remarque" width="100"/>
+        </tree>
+      </field>
+    </record>
+
+    <!-- explicit form view definition -->
+
+    <record model="ir.ui.view" id="suiviconge_form_view">
+       <field name="name">suiviconge form</field>
+       <field name="model">grh.suiviconge</field>
+       <field name="arch" type="xml">
+         <form>
+             <sheet>
+                 <group>
+                      <field name="agent_id" width="100"/>
+                      <field name="conge_id"/>
+                      <field name="year_university"/>
+                      <field name="periode" style="color: red;"/>
+                      <field name="dated"/>
+                      <field name="datef"/>
+                      <field name="cause"/>
+                      <field name="compensateur"/>
+                      <field name="remarque"/>
+                 </group>
+             </sheet>
+         </form>
+       </field>
+     </record>
+
+    <!-- actions opening views on models -->
+
+     <record model="ir.actions.act_window" id="suiviconge_action_window">
+        <field name="name">Suivi Congés</field>
+        <field name="res_model">grh.suiviconge</field>
+        <field name="view_mode">tree,form,graph</field>
+      </record>
+
+    <!-- Top menu item -->
+
+    <menuitem name="GRH" id="grh.menu_root"/>
+
+    <!-- menu categories -->
+
+    <!--<menuitem name="Affectation" id="grh_suiviDepartement_Cat" parent="grh.menu_root"/>-->
+
+
+    <menuitem name="Congés"
+              id="grh_suiviconge_list"
+              parent="grh_suiviplandecarriere_Cat"
+              action="suiviconge_action_window"/>
+
+  </data>
+</odoo>

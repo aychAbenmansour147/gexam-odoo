@@ -1,0 +1,63 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+
+    <record model="ir.ui.view" id="suiviplandecarriere_list_view">
+      <field name="name">suiviplandecarriere list</field>
+      <field name="model">grh.suiviplandecarriere</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="agent_id" width="100"/>
+          <field name="plancarriere_id" width="100"/>
+          <field name="Dated" width="150"/>
+          <field name="Datef" width="150"/>
+        </tree>
+      </field>
+    </record>
+
+    <!-- explicit form view definition -->
+
+    <record model="ir.ui.view" id="suiviplandecarriere_form_view">
+       <field name="name">suiviplandecarriere form</field>
+       <field name="model">grh.suiviplandecarriere</field>
+       <field name="arch" type="xml">
+         <form>
+             <sheet>
+                 <group>
+                      <field name="agent_id"/>
+                      <field name="plancarriere_id"/>
+                      <field name="Dated"/>
+                      <field name="Datef"/>
+                 </group>
+             </sheet>
+         </form>
+       </field>
+     </record>
+
+    <!-- actions opening views on models -->
+
+     <record model="ir.actions.act_window" id="suiviplandecarriere_action_window">
+        <field name="name">Suivi Plan de Carrière</field>
+        <field name="res_model">grh.suiviplandecarriere</field>
+        <field name="view_mode">tree,form</field>
+      </record>
+
+
+    <!-- Top menu item -->
+
+    <menuitem name="GRH" id="grh.menu_root"/>
+
+    <!-- menu categories -->
+
+    <menuitem name="Suivis" id="grh_suiviplandecarriere_Cat" parent="grh.menu_root"/>
+
+    <!-- actions -->
+
+    <menuitem name="Plan de Carrière"
+              id="grh_suiviplandecarriere_list"
+              parent="grh_suiviplandecarriere_Cat"
+              action="suiviplandecarriere_action_window"
+              sequence ="3"/>
+
+  </data>
+</odoo>

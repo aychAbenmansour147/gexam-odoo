@@ -1,0 +1,85 @@
+<odoo>
+  <data>
+
+  <!--###########################################################################################-->
+     <!-- Définition de la vue graphique -->
+
+        <record id="view_suivigrade_graph" model="ir.ui.view">
+            <field name="name">suivigrade.graph</field>
+            <field name="model">grh.suivigrade</field>
+            <field name="arch" type="xml">
+                <graph string="Graphique des champs Agent et Grade" type="bar">
+                    <field name="agent_id"/>
+                    <field name="grade_id"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- Action pour ouvrir la vue graphique -->
+        <record id="action_view_suivigrade_graph" model="ir.actions.act_window">
+            <field name="name">Graphique suivigrade</field>
+            <field name="res_model">grh.suivigrade</field>
+            <field name="view_mode">graph</field>
+        </record>
+
+        <!-- Menu pour accéder à l'action de la vue graphique -->
+        <!--<menuitem id="menu_view_suivigrade_graph" name="Graphique suivigrade" action="action_view_suivigrade_graph"/>-->
+ <!--###########################################################################################-->
+
+    <!-- explicit list view definition -->
+
+    <record model="ir.ui.view" id="suivigrade_list_view">
+      <field name="name">suivigrade list</field>
+      <field name="model">grh.suivigrade</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="agent_id" width="100"/>
+          <field name="grade_id" width="100"/>
+          <field name="Datepassage" width="100"/>
+          <field name="Remarque" width="100"/>
+        </tree>
+      </field>
+    </record>
+
+    <!-- explicit form view definition -->
+
+    <record model="ir.ui.view" id="suivigrade_form_view">
+       <field name="name">suivigrade form</field>
+       <field name="model">grh.suivigrade</field>
+       <field name="arch" type="xml">
+         <form>
+             <sheet>
+                 <group>
+                     <field name="agent_id" width="100"/>
+                     <field name="grade_id" width="100"/>
+                     <field name="Datepassage" width="100"/>
+                     <field name="Remarque" width="100"/>
+                 </group>
+             </sheet>
+         </form>
+       </field>
+     </record>
+
+    <!-- actions opening views on models -->
+
+     <record model="ir.actions.act_window" id="suivigrade_action_window">
+        <field name="name">Suivi Grade</field>
+        <field name="res_model">grh.suivigrade</field>
+        <field name="view_mode">tree,form,graph</field>
+      </record>
+
+
+    <!-- Top menu item -->
+
+    <menuitem name="GRH" id="grh.menu_root"/>
+
+
+     <!-- actions -->
+
+    <menuitem name="Grade"
+              id="grh_suivigrade_list"
+              parent="grh_suiviplandecarriere_Cat"
+              action="suivigrade_action_window"/>
+
+  </data>
+</odoo>

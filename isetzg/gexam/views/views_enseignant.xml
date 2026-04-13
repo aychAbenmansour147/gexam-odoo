@@ -1,0 +1,141 @@
+<odoo>
+ <menuitem name="Enseignant" id="gexam_enseignant_Cat" parent="gexam.menu_root" sequence="2"/>
+    <!-- Vue Formulaire-->
+    <record id="view_enseignant_form" model="ir.ui.view">
+        <field name="name">gexam.enseignant.form</field>
+        <field name="model">gexam.enseignant</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+    <!-- Image et données personnelles -->
+    <field name="enseignant_img" widget="image" class="oe_avatar"/>
+    <group>
+        <group>
+            <field name="name"/>
+            <field name="enseignant_id"/>
+            <field name="ncin"/>
+            <field name="sexe"/>
+            <field name="date_naissance"/>
+        </group>
+        <group>
+            <field name="email"/>
+            <field name="phone"/>
+            <field name="departement_id"/>
+            <field name="grade_id"/>
+        </group>
+    </group>
+
+    <!-- 📘 Onglet des séances de surveillance -->
+    <notebook>
+                    <page string="Séances de surveillance">
+                        <field name="seance_surv_ids">
+                            <tree editable="bottom">
+                                <field name="date"/>
+                                <field name="jour"/>
+                                <field name="heure_debut"/>
+                                <field name="heure_fin"/>
+                                <field name="matiere_id"/>
+                                <field name="salle_id"/>
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+</sheet>
+
+            </form>
+        </field>
+    </record>
+
+    <!-- Vue Liste -->
+    <record id="view_enseignant_tree" model="ir.ui.view">
+        <field name="name">gexam.enseignant.tree</field>
+        <field name="model">gexam.enseignant</field>
+        <field name="arch" type="xml">
+            <tree string="Enseignant">
+                <field name="name"/>
+                <field name="enseignant_id"/>
+                <field name="ncin"/>
+                <field name="sexe"/>
+                <field name="date_naissance"/>
+                <field name="departement_id"/>
+                <field name="grade_id"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="user_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vue Kanban -->
+    <record id="view_enseignant_kanban" model="ir.ui.view">
+    <field name="name">gexam.enseignant.kanban</field>
+    <field name="model">gexam.enseignant</field>
+    <field name="priority">1</field>
+    <field name="arch" type="xml">
+        <kanban string="Enseignant">
+            <field name="id"/>
+            <field name="name"/>
+            <field name="enseignant_id"/>
+            <field name="ncin"/>
+            <field name="email"/>
+            <field name="phone"/>
+            <field name="enseignant_img" />
+            <templates>
+                <t t-name="kanban-box">
+                    <div t-attf-class="oe_kanban_global_click">
+                        <div class="oe_kanban_details">
+                            <div style="display: flex; flex-direction: column; padding-top: 10px;">
+                                <ul>
+                                    <li><strong><field name="name" widget='Char-right'/></strong></li>
+                                    <li>Matricule: <field name="enseignant_id" widget='Char-right'/></li>
+                                    <li>NCIN: <field name="ncin" widget='Char-right'/></li>
+                                    <li>Email: <field name="email" widget='Char-right'/></li>
+                                </ul>
+                            </div>
+                            <!-- Image positionnée dans le coin supérieur droit -->
+                            <div class="o_kanban_image" style="position: absolute; top: 10px; right: 10px; z-index: 10;">
+                                <img class="o_kanban_image_inner_pic"
+                                     t-att-src="kanban_image('gexam.enseignant', 'enseignant_img', record.id.raw_value)"
+                                     style="max-width: 60px; max-height: 60px; object-fit: cover; border-radius: 50%;" />
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </templates>
+        </kanban>
+    </field>
+</record>
+
+    <!-- Vue Graphique -->
+    <record id="view_enseignant_graph" model="ir.ui.view">
+        <field name="name">gexam.enseignant.graph</field>
+        <field name="model">gexam.enseignant</field>
+        <field name="arch" type="xml">
+            <graph string="Répartition des Enseignant par Sexe" type="pie">
+                <field name="sexe" type="dim"/>
+                <field name="id" type="measure" sum="True"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Menu principal -->
+    <menuitem id="menu_gexam_root" name="Gestion des Examens" sequence="10"/>
+
+    <!-- Action pour afficher les étudiants -->
+    <record id="action_enseignant_list" model="ir.actions.act_window">
+        <field name="name">Enseignant</field>
+        <field name="res_model">gexam.enseignant</field>
+        <field name="view_mode">kanban,tree,form,graph</field>
+        <field name="help" type="html">
+            <p>Gérez les enseignant inscrits aux examens.</p>
+        </field>
+    </record>
+
+    <!-- Menu Enseignant -->
+        <menuitem id="menu_gexam_enseignant"
+                  name="Enseignants"
+                  parent="gexam_enseignant_Cat"
+                  action="action_enseignant_list"
+                  sequence="2"/>
+
+</odoo>

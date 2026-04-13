@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <!-- Vue Formulaire pour le Groupe -->
+        <record id="view_groupe_form" model="ir.ui.view">
+            <field name="name">gexam.groupe.form</field>
+            <field name="model">gexam.groupe</field>
+            <field name="arch" type="xml">
+                <form string="Groupe">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="code_groupe"/>
+                                <field name="name"/>
+                                <field name="effectif"/>
+                                <field name="niveau_etude"/>
+                            </group>
+                            <group string="Spécialité">
+                                <field name="specialite_id"/>
+                            </group>
+                            <group string="Etudiants">
+                                <field name="student_ids" widget="many2many_tags"/>
+
+                            </group>
+
+
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <!-- Vue Liste pour afficher les Groupes -->
+        <record id="view_groupe_tree" model="ir.ui.view">
+            <field name="name">gexam.groupe.tree</field>
+            <field name="model">gexam.groupe</field>
+            <field name="arch" type="xml">
+                <tree string="Groupes" default_order="code_groupe">
+                    <field name="code_groupe"/>
+                    <field name="name"/>
+                    <field name="effectif" class="o_list_number"/>
+                    <field name="niveau_etude"/>
+                    <field name="specialite_id"/>
+                    <!--<field name="groupe_exam_ids"/>-->
+                </tree>
+            </field>
+        </record>
+
+        <!-- Vue Graphe pour afficher un graphique basé sur l'effectif des groupes -->
+        <record id="view_groupe_graph" model="ir.ui.view">
+            <field name="name">gexam.groupe.graph</field>
+            <field name="model">gexam.groupe</field>
+            <field name="arch" type="xml">
+                <graph string="Effectif des Groupes" type="bar">
+                    <field name="name" type="row"/>
+                    <field name="effectif" type="measure"/>
+                    <field name="specialite_id" type="col"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- Action pour afficher les groupes -->
+        <record id="action_groupe_list" model="ir.actions.act_window">
+            <field name="name">Groupes</field>
+            <field name="res_model">gexam.groupe</field>
+            <field name="view_mode">tree,form,graph</field>
+            <field name="help" type="html">
+                <p>Gérez les groupes d'étudiants.</p>
+            </field>
+        </record>
+
+        <!-- Menu Groupes (même niveau que Spécialités et Département) -->
+        <menuitem id="menu_gexam_groupe"
+          name="Groupes"
+          parent="gexam_departement_Cat"
+          action="action_groupe_list"
+          sequence="3"/>
+
+
+    </data>
+</odoo>

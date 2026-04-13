@@ -1,0 +1,61 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+
+    <record model="ir.ui.view" id="departement_list_view">
+      <field name="name">departement list</field>
+      <field name="model">grh.departement</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="iddep" width="20"/>
+          <field name="name" width="50"/>
+
+        </tree>
+      </field>
+    </record>
+
+    <!-- explicit form view definition -->
+
+    <record model="ir.ui.view" id="departement_form_view">
+       <field name="name">departement form</field>
+       <field name="model">grh.departement</field>
+       <field name="arch" type="xml">
+         <form>
+             <sheet>
+                 <group>
+                      <field name="iddep"/>
+                      <field name="name"/>
+                 </group>
+             </sheet>
+         </form>
+       </field>
+     </record>
+
+    <!-- actions opening views on models -->
+
+     <record model="ir.actions.act_window" id="departement_action_window">
+        <field name="name">Départements</field>
+        <field name="res_model">grh.departement</field>
+        <field name="view_mode">tree,form</field>
+      </record>
+
+
+    <!-- Top menu item -->
+
+    <menuitem name="GRH" id="grh.menu_root"/>
+
+    <!-- menu categories -->
+
+ <!--
+    <menuitem name="Initialisation" id="grh_plandecarriere_Cat" parent="grh.menu_root"/>
+
+ -->
+    <!-- actions -->
+
+      <menuitem name="Départements"
+                id="grh_departement_list"
+                parent="grh_grade_Cat"
+                action="departement_action_window"/>
+
+  </data>
+</odoo>

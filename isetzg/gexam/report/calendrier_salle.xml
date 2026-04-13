@@ -1,0 +1,93 @@
+<odoo>
+    <data>
+
+        <!-- Action de rapport PDF pour le modèle gexam.calendrier_salle -->
+        <record id="action_report_calendrier_salle" model="ir.actions.report">
+            <field name="name">Calendrier des examens par salle</field>
+            <field name="model">gexam.calendrier_salle</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">gexam.report_calendrier_salle_template</field>
+            <field name="binding_model_id" ref="gexam.model_gexam_calendrier_salle"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <!-- Template QWeb pour le rapport PDF -->
+        <template id="report_calendrier_salle_template">
+            <t t-call-assets="web.assets_common"/>
+            <t t-call="web.basic_layout">
+                <t t-foreach="docs" t-as="calendrier">
+                    <style>
+                        .page {
+                            page-break-after: always;
+                            padding: 30px;
+                            font-family: 'Times New Roman', Times, serif;
+                            font-size: 13px;
+                        }
+                        h1 {
+                            text-align: center;
+                            margin-bottom: 20px;
+                        }
+                        .info {
+                            margin-bottom: 10px;
+                        }
+                        .info p {
+                            margin: 4px 0;
+                        }
+                        table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-top: 20px;
+                        }
+                        th, td {
+                            border: 1px solid #000;
+                            padding: 6px;
+                            text-align: center;
+                        }
+                        th {
+                            background-color: #f0f0f0;
+                        }
+                    </style>
+
+                    <div class="page">
+                        <h1>Calendrier des examens par salle</h1>
+
+                        <div class="info">
+                            <p><strong>Année universitaire :</strong> <span t-field="calendrier.annee_universitaire"/></p>
+                            <p><strong>Semestre :</strong> <span t-field="calendrier.semestre"/></p>
+                            <p><strong>Session :</strong> <span t-field="calendrier.session"/></p>
+                            <p><strong>Spécialité :</strong> <span t-field="calendrier.specialite_id.name"/></p>
+                            <p><strong>Groupe d'examen :</strong> <span t-field="calendrier.groupe_exam_id.name"/></p>
+                        </div>
+
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Jour</th>
+                                    <th>Heure Début</th>
+                                    <th>Heure Fin</th>
+                                    <th>Matière</th>
+                                    <th>Salle</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="calendrier.seance_groupe_ids" t-as="seance">
+                                    <tr>
+                                        <td><span t-field="seance.date"/></td>
+                                        <td><span t-field="seance.jour"/></td>
+                                        <td><span t-field="seance.heure_debut"/></td>
+                                        <td><span t-field="seance.heure_fin"/></td>
+                                        <td><span t-field="seance.matiere_id.name"/></td>
+                                        <td><span t-field="seance.salle_id.name"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </template>
+
+    </data>
+</odoo>

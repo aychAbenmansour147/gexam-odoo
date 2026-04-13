@@ -1,0 +1,49 @@
+<odoo>
+    <data>
+
+        <!-- Vue formulaire pour le modèle Responsableped -->
+        <record id="view_form_gexam_responsableped" model="ir.ui.view">
+            <field name="name">gexam.responsableped.form</field>
+            <field name="model">gexam.responsableped</field>
+            <field name="arch" type="xml">
+                <form string="Responsable Pédagogique">
+                    <sheet>
+                        <group>
+                            <field name="name" string="Nom et Prénom" required="True"/>
+                            <field name="resPed_id" string="Matricule" required="True"/>
+                            <field name="ncin" string="NCIN" required="True"/>
+                            <field name="email" string="Email"/>
+                            <field name="resPed_img" string="Image" widget="image"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Vue arbre (list) pour le modèle Responsableped -->
+        <record id="view_tree_gexam_responsableped" model="ir.ui.view">
+            <field name="name">gexam.responsableped.tree</field>
+            <field name="model">gexam.responsableped</field>
+            <field name="arch" type="xml">
+                <tree string="Responsables pédagogiques">
+                    <field name="name"/>
+                    <field name="resPed_id"/>
+                    <field name="ncin"/>
+                    <field name="email"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Action pour afficher la liste des responsables pédagogiques -->
+        <record id="action_gexam_responsableped" model="ir.actions.act_window">
+            <field name="name">Responsables Pédagogiques</field>
+            <field name="res_model">gexam.responsableped</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Sous-menu "Responsables pédagogiques" -->
+        <menuitem id="menu_gexam_responsable" name="Responsables pédagogiques" parent="gexam_enseignant_Cat" action="action_gexam_responsableped" sequence="3"/>
+
+    </data>
+</odoo>
+

@@ -1,0 +1,66 @@
+<odoo>
+    <data>
+
+       <!-- Top menu item -->
+        <menuitem name="Gestion des Examens" id="gexam.menu_root"/>
+
+        <!-- Menu catégorie -->
+        <menuitem id="gexam_departement_Cat" name="Pédagogie" parent="gexam.menu_root" sequence="10"/>
+        <!-- Action pour afficher la liste des départements -->
+        <record model="ir.actions.act_window" id="action_departement_list">
+            <field name="name">Départements</field>
+            <field name="res_model">gexam.departement</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Vue liste (tree) -->
+        <record model="ir.ui.view" id="departement_list_view">
+            <field name="name">departement list</field>
+            <field name="model">gexam.departement</field>
+            <field name="arch" type="xml">
+                <tree string="Départements">
+                    <field name="iddep"/>
+                    <field name="name"/>
+                    <field name="specialite_ids" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- Vue formulaire (form) -->
+        <record model="ir.ui.view" id="departement_form_view">
+            <field name="name">departement form</field>
+            <field name="model">gexam.departement</field>
+            <field name="arch" type="xml">
+                <form string="Département">
+                    <sheet>
+                        <group>
+                            <field name="iddep"/>
+                            <field name="name"/>
+                        </group>
+                        <group string="Spécialités">
+                            <field name="specialite_ids" widget="many2many_tags" />
+                        </group>
+                        <group string="Enseignant">
+                            <field name="enseignant_ids" widget="many2many_tags" />
+
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Menu Département -->
+       <!-- <menuitem name="Département"
+                  id="gexam_departement_list"
+                  parent="gexam_departement_Cat"
+                  action="action_departement_list"
+                  sequence="1"/>-->
+        <menuitem id="menu_departement_action"
+          name="Départements"
+          parent="gexam_departement_Cat"
+          action="action_departement_list"
+          sequence="1"/>
+
+
+    </data>
+</odoo>

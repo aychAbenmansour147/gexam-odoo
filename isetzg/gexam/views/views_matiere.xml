@@ -1,0 +1,66 @@
+<odoo>
+    <data>
+
+
+        <!-- Vue liste (tree) -->
+        <record model="ir.ui.view" id="matiere_list_view">
+            <field name="name">matiere list</field>
+            <field name="model">gexam.matiere</field>
+            <field name="arch" type="xml">
+                <tree string="Matières" default_order="code">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="niveau_etude"/>
+                    <field name="semestre_universitaire"/>
+                    <field name="specialite_id"/>
+                    <field name="regime"/>
+                    <field name="coefficient"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Vue formulaire (form) -->
+        <record model="ir.ui.view" id="matiere_form_view">
+        <field name="name">matiere form</field>
+        <field name="model">gexam.matiere</field>
+        <field name="arch" type="xml">
+                <form string="Matière">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="code"/>
+                                <field name="name"/>
+                            </group>
+                            <group>
+                                <field name="niveau_etude"/>
+                                <field name="semestre_universitaire"/>
+                                <field name="regime"/>
+                                <field name="coefficient"/>
+                            </group>
+                        </group>
+                        <group string="Spécialité">
+                            <!-- Appliquer un tri par code sur le champ spécialité -->
+                            <field name="specialite_id" options="{'no_create': True}" domain="[]" context="{'order': 'code'}"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <!-- Action pour afficher la liste des matières -->
+        <record model="ir.actions.act_window" id="action_matiere_list">
+            <field name="name">Matières</field>
+            <field name="res_model">gexam.matiere</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Menu Matière -->
+       <menuitem id="menu_gexam_matiere"
+          name="Matières"
+          parent="gexam_seance_Cat"
+          action="action_matiere_list"
+          sequence="7"/>
+
+    </data>
+</odoo>
